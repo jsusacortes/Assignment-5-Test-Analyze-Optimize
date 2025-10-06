@@ -7,17 +7,25 @@
 # Output: 3
 
 def most_frequent(numbers):
-    # Your code here
-    pass
+    freq = {}  
+    for num in numbers:
+        freq[num] = freq.get(num, 0) + 1  
+
+    
+    most_common = max(freq, key=freq.get)
+    return most_common
+
+print(most_frequent([1, 3, 2, 3, 4, 1, 3])) 
 
 """
 Time and Space Analysis for problem 1:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case:    O(n) 
+- Worst-case:   O(n)
+- Average-case: O(n)
+- Space complexity: O(k) where k is the number of unique elements 
+- Why this approach? It's, efficient, and uses a dictionary to count frequencies in one pass.
+- Could it be optimized? Not significantly
+
 """
 
 
@@ -29,17 +37,21 @@ Time and Space Analysis for problem 1:
 # Output: [4, 5, 6, 7]
 
 def remove_duplicates(nums):
-    # Your code here
-    pass
-
+    seen = set()
+    result = []
+    for num in nums:
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+    return result
 """
 Time and Space Analysis for problem 2:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? Efficient and simple — uses a set for O(1) lookups and a list to preserve order.
+- Could it be optimized? Not significantly
 """
 
 
@@ -52,17 +64,22 @@ Time and Space Analysis for problem 2:
 # Output: [(1, 4), (2, 3)]
 
 def find_pairs(nums, target):
-    # Your code here
-    pass
-
+    seen = set()
+    pairs = []
+    for num in nums:
+        complement = target - num
+        if complement in seen:
+            pairs.append((complement, num))
+        seen.add(num)
+    return pairs
 """
 Time and Space Analysis for problem 3:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case:    O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? Efficient single pass using a set for O(1) lookups.
+- Could it be optimized? Not significantly
 """
 
 
@@ -75,16 +92,23 @@ Time and Space Analysis for problem 3:
 # add_n_items(6) → should print when resizing happens.
 
 def add_n_items(n):
-    # Your code here
-    pass
-
+    capacity = 1
+    size = 0
+    arr = []
+    for i in range(n):
+        if size == capacity:
+            capacity *= 2
+            print(f"Resizing: new capacity = {capacity}")
+        arr.append(i)
+        size += 1
+    return arr
 """
 Time and Space Analysis for problem 4:
-- When do resizes happen?
-- What is the worst-case for a single append?
-- What is the amortized time per append overall?
-- Space complexity:
-- Why does doubling reduce the cost overall?
+- When do resizes happen? Whenever the list is full 
+- What is the worst-case for a single append? O(n)
+- What is the amortized time per append overall? O(1)
+- Space complexity: O(n)
+- Why does doubling reduce the cost overall? Because total copies grow geometrically, spreading cost evenly.
 """
 
 
@@ -98,15 +122,18 @@ Time and Space Analysis for problem 4:
 # Because: [1, 1+2, 1+2+3, 1+2+3+4]
 
 def running_total(nums):
-    # Your code here
-    pass
-
+    result = []
+    total = 0
+    for num in nums:
+        total += num
+        result.append(total)
+    return result
 """
 Time and Space Analysis for problem 5:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: O(n)
+- Worst-case: O(n)
+- Average-case: O(n)
+- Space complexity: O(n)
+- Why this approach? Simple one-pass accumulation of sums.
+- Could it be optimized? No — must visit each element at least once.
 """
